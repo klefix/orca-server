@@ -9,6 +9,12 @@ services:
       wg:
         ipv4_address: 172.24.0.50
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-m", "5", "-o", "/dev/null", "http://127.0.0.1:6768/"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
 
 networks:
   wg:
